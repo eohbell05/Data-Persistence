@@ -1,0 +1,45 @@
+<!-- top toolbar for the status selection page -->
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <!-- back button pops this page off the stack and returns to home -->
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Select Status</ion-title> <!-- page title -->
+  </ion-toolbar>
+</ion-header>
+
+<!-- scrollable page content -->
+<ion-content [fullscreen]="true">
+
+  <!-- radio group for status selection; two-way bound to selectedStatus -->
+  <ion-list>
+    <ion-radio-group [(ngModel)]="selectedStatus"> <!-- ngModel keeps selectedStatus in sync with UI -->
+      <ion-list-header>
+        <ion-label>Choose your status</ion-label> <!-- section heading -->
+      </ion-list-header>
+
+      <!-- each ion-item is one selectable status option -->
+      <ion-item>
+        <ion-label>Happy</ion-label>
+        <ion-radio slot="end" value="Happy"></ion-radio>
+      </ion-item>
+      <ion-item>
+        <ion-label>Sad</ion-label>
+        <ion-radio slot="end" value="Sad"></ion-radio>
+      </ion-item>
+      <ion-item>
+        <ion-label>Energetic</ion-label>
+        <ion-radio slot="end" value="Energetic"></ion-radio>
+      </ion-item>
+      <ion-item>
+        <ion-label>Lazy</ion-label>
+        <ion-radio slot="end" value="Lazy"></ion-radio>
+      </ion-item>
+    </ion-radio-group>
+  </ion-list>
+
+  <!-- save button persists the chosen status and navigates back to home -->
+  <ion-button expand="block" (click)="saveStatus()">Save</ion-button>
+
+</ion-content>
